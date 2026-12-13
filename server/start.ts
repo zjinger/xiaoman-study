@@ -1,4 +1,4 @@
-import { createApp } from './app.js'
+import { createApp } from './app.ts'
 
 const app = createApp({ logger: true, serveWeb: process.env.API_ONLY !== '1' })
 for (const signal of ['SIGINT', 'SIGTERM']) {

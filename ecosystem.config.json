@@ -1,0 +1,16 @@
+{
+  "apps": [
+    {
+      "name": "xiaoman-study",
+      "script": "server/start.ts",
+      "interpreter": "node",
+      "instances": 1,
+      "exec_mode": "fork",
+      "restart_delay": 2000,
+      "kill_timeout": 5000,
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  ]
+}

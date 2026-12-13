@@ -7,21 +7,25 @@
   },
   "scripts": {
     "dev": "vite",
-    "dev:api": "API_ONLY=1 node --watch server/start.js",
-    "build": "vite build",
-    "start": "node server/start.js",
-    "test": "npm run build && node --test test/*.test.js",
+    "dev:api": "API_ONLY=1 node --watch server/start.ts",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "start": "node server/start.ts",
+    "test": "npm run build && node --test test/*.test.ts",
     "pm2": "pm2",
-    "deploy": "npm run build && pm2 startOrRestart ecosystem.config.cjs --update-env"
+    "deploy": "npm run build && pm2 startOrRestart ecosystem.config.json --update-env"
   },
   "dependencies": {
-    "fastify": "^5.8.4",
     "@fastify/static": "^9.0.0",
-    "vue": "^3.5.0",
-    "pm2": "^6.0.0"
+    "fastify": "^5.8.4",
+    "pm2": "^6.0.0",
+    "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "@vitejs/plugin-vue": "^6.0.1",
-    "vite": "^7.0.0"
+    "typescript": "5.9",
+    "vite": "^7.0.0",
+    "vue-tsc": "^3.4.1"
   }
 }

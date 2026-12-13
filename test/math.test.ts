@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { generate } from '../web/math/generate.js'
+import { generate } from '../web/math/generate.ts'
 
 test('自定义范围、奇数题量及题库循环', () => {
   for (const range of [1, 5, 10, 15, 20, 64, 65, 100, 9999]) {
-    for (const mode of ['加法', '减法', '混合']) {
+    for (const mode of ['加法', '减法', '混合'] as const) {
       for (const count of [1, 17, 35, 60, 101, 999]) {
         const rows = generate({range,mode,count})
         assert.equal(rows.length, count)
@@ -26,7 +26,7 @@ test('自定义范围、奇数题量及题库循环', () => {
 })
 
 test('20 以内加法以两位数加法为主，保留两成个位数进位题', () => {
-  for (const mode of ['加法', '混合']) {
+  for (const mode of ['加法', '混合'] as const) {
     for (const count of [20, 40, 60]) {
       const plus = generate({range:20, mode, count}).filter(row => row[1] === '+')
       const carry = plus.filter(([a,,b]) => a < 10 && b < 10)
@@ -40,7 +40,7 @@ test('20 以内加法以两位数加法为主，保留两成个位数进位题',
 })
 
 test('20 以内减法优先退位，混合模式单独分配减法题量', () => {
-  for (const mode of ['减法', '混合']) {
+  for (const mode of ['减法', '混合'] as const) {
     for (const count of [20, 40, 60]) {
       const minus = generate({range:20, mode, count}).filter(row => row[1] === '−')
       const borrow = minus.filter(([a,,b]) => a % 10 < b % 10)
@@ -54,7 +54,7 @@ test('20 以内减法优先退位，混合模式单独分配减法题量', () =>
 
 test('按上限选择加数、减数和差，优先覆盖范围的上半段', () => {
   for (const range of [10, 15, 30, 65, 100, 101, 500, 9999]) {
-    for (const mode of ['加法', '减法', '混合']) {
+    for (const mode of ['加法', '减法', '混合'] as const) {
       const rows = generate({range, mode, count:range <= 15 ? 20 : 60})
       for (const [a,op,b,c] of rows) {
         const [total,part] = op === '+' ? [c,a] : [a,c]

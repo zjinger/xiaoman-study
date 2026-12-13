@@ -1,19 +1,20 @@
-<script setup>
-import Pencil from './Pencil.vue'
+<script setup lang="ts">
+import logo from './logo.svg'
+import type { Settings } from './math/generate.ts'
 
-const lessons = [
+const lessons: (Settings & { title: string })[] = [
   { title: '加法热身', range: 10, mode: '加法', count: 20 },
   { title: '减法练习', range: 20, mode: '减法', count: 20 },
   { title: '加减混合', range: 20, mode: '混合', count: 40 }
 ]
-function link({range, mode, count}) {
-  return './math/?' + new URLSearchParams({range, mode, count})
+function link({range, mode, count}: Settings) {
+  return './math/?' + new URLSearchParams({range: String(range), mode, count: String(count)})
 }
 </script>
 
 <template>
   <main>
-    <header><Pencil/><h1>小满书桌</h1></header>
+    <header><img :src="logo" alt="" width="50" height="50"><h1>小满书桌</h1></header>
     <section>
       <h2>今天练口算</h2>
       <p>选一组练习，预览后就能打印。</p>

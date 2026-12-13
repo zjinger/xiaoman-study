@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createApp } from '../server/app.js'
+import { createApp } from '../server/app.ts'
 
 test('网关前缀、构建资源和 API', async t => {
   const app = createApp()
   t.after(() => app.close())
-  const get = url => app.inject({ url })
+  const get = (url: string) => app.inject({ url })
   assert.equal((await get('/study/math')).headers.location, '/study/math/')
   for (const url of ['/study/', '/study/math/']) {
     const page = await get(url)
@@ -16,7 +16,7 @@ test('网关前缀、构建资源和 API', async t => {
     }
   }
   assert.deepEqual((await get('/study/api/health')).json(), {ok:true})
-  for (const url of ['/study/.env', '/study/server/app.js', '/study/api/unknown', '/docs/']) {
+  for (const url of ['/study/.env', '/study/server/app.ts', '/study/api/unknown', '/docs/']) {
     assert.equal((await get(url)).statusCode, 404)
   }
 })

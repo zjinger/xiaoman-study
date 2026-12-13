@@ -4,7 +4,7 @@ body{margin:0;color:#182f51;background:#eef5ff;background-image:linear-gradient(
 main{width:min(1120px,94%);margin:auto;padding:32px 0 60px}
 header,button,.row,label{display:flex;align-items:center;gap:9px}
 header{margin-bottom:24px}
-.logo{width:57px;height:57px;transform:rotate(-9deg)}
+.logo{width:50px;height:50px}
 h1,h2,h3{margin:0}
 h1{font-size:29px;letter-spacing:2px;font-weight:900}
 .tag{background:#ffe389;border-radius:7px;padding:4px 10px;font-size:14px;font-weight:bold;transform:rotate(4deg)}
@@ -34,6 +34,8 @@ label{cursor:pointer}
 #answers:before{content:"";display:block;width:17px;height:17px;background:white;border-radius:50%}
 #answers:checked:before{margin-left:auto}
 article{padding:6%;border-radius:5px;container-type:inline-size;color:#192639;position:relative}
+.brand{display:flex;align-items:center;justify-content:center;gap:1cqw;font-size:2.3cqw;font-weight:700;letter-spacing:.1em;margin-bottom:1.4cqw}
+.brand img{width:4.6cqw;height:4.6cqw}
 h3{text-align:center;font-size:4cqw;letter-spacing:.06em}
 .meta{justify-content:space-between;font-size:2.45cqw;margin:4cqw 0;padding-bottom:3cqw;border-bottom:1.5px solid}
 .meta span:after{content:'';display:inline-block;width:13cqw;border-bottom:1px solid;margin-left:1cqw}
@@ -53,7 +55,9 @@ fieldset{margin:14px 0}legend{margin-bottom:6px}.actions{display:flex;gap:12px;p
 body,article{background:white;color:black}
 main,.layout,article{display:block;width:100%;max-width:none;margin:0;padding:0;box-shadow:none;border:none}
 header,aside,.toolbar,footer,.answer{display:none!important}
-h3{font-size:18pt}.meta{font-size:12pt;margin:8mm 0 4mm;padding-bottom:6mm}
+.brand{font-size:10pt;gap:2mm;margin-bottom:2mm}
+.brand img{width:8mm;height:8mm}
+h3{font-size:18pt}.meta{font-size:12pt;margin:6mm 0 4mm;padding-bottom:5mm}
 .sheet{grid-template-columns:repeat(4,1fr);gap:0 4mm;font-size:16pt}
 .problem{height:var(--height);grid-template-columns:repeat(2,10mm 5mm) 1fr;break-inside:avoid}
 }

@@ -1,7 +1,7 @@
 import Fastify from 'fastify'
 import serveStatic from '@fastify/static'
 import { fileURLToPath } from 'node:url'
-import health from './routes/health.js'
+import health from './routes/health.ts'
 
 export function createApp({ logger = false, serveWeb = true } = {}) {
   const app = Fastify({ logger })
