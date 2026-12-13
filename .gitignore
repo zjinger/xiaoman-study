@@ -5,3 +5,5 @@ dist/
 .DS_Store
 *.log
 .pm2/
+
+/releases/

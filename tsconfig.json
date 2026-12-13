@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["web/**/*.ts", "web/**/*.vue", "server/**/*.ts", "test/**/*.ts", "vite.config.ts"]
+  "include": ["web/**/*.ts", "web/**/*.vue", "server/**/*.ts", "test/**/*.ts", "vite.config.ts", "deploy/*.ts"]
 }

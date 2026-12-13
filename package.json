@@ -13,7 +13,8 @@
     "start": "node server/start.ts",
     "test": "npm run build && node --test test/*.test.ts",
     "pm2": "pm2",
-    "deploy": "npm run build && pm2 startOrRestart ecosystem.config.json --update-env"
+    "deploy": "npm run build && pm2 startOrRestart ecosystem.config.json --update-env",
+    "release": "node deploy/release.ts"
   },
   "dependencies": {
     "@fastify/static": "^9.0.0",
@@ -27,5 +28,6 @@
     "typescript": "5.9",
     "vite": "^7.0.0",
     "vue-tsc": "^3.4.1"
-  }
+  },
+  "version": "1.0.0"
 }

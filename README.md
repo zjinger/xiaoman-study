@@ -41,25 +41,29 @@ Node 24 直接运行 TypeScript 服务端和测试。运行 `npm run typecheck` 
 4. **语文与英语**。按学科新增 web/chinese 和 web/english 入口。田字格和单词听写复用纸张设置，按需要提取共享组件。
 5. **辅助讲解**。模型只用于生成情境题和分步提示。算术答案由确定性规则校验。密钥由服务端环境注入，不能放进 VITE_ 变量。启用前添加家长授权、限额、超时和隐私过滤。模型不可用时保留本地练习。
 
-## 树莓派部署
+## 本地构建与树莓派发布
 
-Node 24 + 项目本地 PM2 单进程。现有 Nginx 容器负责局域网入口。应用运行在宿主机，直接由 Fastify 托管前端，不需要再启动前端进程或应用容器。
+首版为 1.0.0。修复问题用 patch，增加兼容的年级、学科、模型能力用 minor，破坏兼容性的变更用 major。发布前按需运行 `npm version minor --no-git-tag-version` 并提交 package.json 和锁文件。功能版本与具体构建分开，用 Git 提交区分同一版本的构建。
 
-1. 将仓库放在树莓派用户目录，如 ~/apps/xiaoman-study。确认 Nginx 已加入 rpi-net，网段与 deploy/nginx.conf.example 一致。获取这张 Docker 网络的宿主机网关地址。
-2. 在项目根目录以普通用户执行以下命令。PM2 仅绑定指定网桥地址，容器中的 127.0.0.1 指向容器自己。
+在干净的 Git 工作区运行 `nvm use && npm ci && npm run release`。脚本执行类型检查、构建、测试，生成 releases/xiaoman-study-v版本号-提交号.tar.gz 及 .sha256。相同构建直接复用，不覆盖归档。把两份文件传到树莓派 ~/apps/xiaoman-study/archives/。仅发布前端产物、服务端 TS、依赖清单和启动脚本。数据库、学生文件和模型密钥应独立于版本目录保存。不要把密钥放入 VITE_ 变量或 dist。
+
+在树莓派以普通用户执行，先把 ID 设置为本次包名中的 v版本号-提交号。
 
 ```sh
-nvm use
-npm ci
-npm test
-export HOST="$(docker network inspect rpi-net --format '{{(index .IPAM.Config 0).Gateway}}')"
-echo "$HOST"
-test -n "$HOST" && npm run deploy
-curl -f "http://$HOST:3100/study/api/health"
-npm run pm2 -- status
+set -e
+cd ~/apps/xiaoman-study
+export PATH="$HOME/.nvm/versions/node/v24.15.0/bin:$PATH"
+: "${ID:?请先指定发布 ID}"
+file="xiaoman-study-$ID.tar.gz"
+(cd archives && sha256sum -c "$file.sha256")
+mkdir -p releases
+mkdir "releases/$ID"
+tar -xzf "archives/$file" -C "releases/$ID"
+(cd "releases/$ID" && npm ci --omit=dev --no-fund --no-audit)
+bash "releases/$ID/deploy/activate.sh" "$ID"
+curl -fsS http://192.168.31.31/study/version.json
 ```
 
-3. 将 deploy/nginx.conf.example 中的 RPI_BRIDGE_IP 换成上面的 IPv4 地址，加入现有 server 块，保留 /study/ 前缀。执行 `docker exec rpi-nginx nginx -t && docker exec rpi-nginx nginx -s reload`。访问 [局域网入口](http://192.168.31.31/study/) 验证。
-4. 配置开机恢复时，执行 `npm run pm2 -- startup`，按本机输出配置 systemd，检查当前用户进程列表后运行 `npm run pm2 -- save`。Node 版本路径变更时重新检查启动项。网桥要在服务监听前就绪。
+首次部署时将 deploy/nginx.conf.example 加入现有 server 块，网关用 `docker network inspect rpi-net --format '{{(index .IPAM.Config 0).Gateway}}'` 确认。默认网关为 172.20.0.1，变动时同步调整启动环境 HOST。执行 `docker exec rpi-nginx nginx -t && docker exec rpi-nginx nginx -s reload`。仅对局域网开放 [小满书桌](http://192.168.31.31/study/)。
 
-更新时重新导出 HOST，执行 npm ci、npm test 和 npm run deploy。用 `npm run pm2 -- logs xiaoman-study` 查看日志。若健康检查失败，先确认网桥地址和端口，再检查 Nginx。回退时在上一可用版本执行相同构建和启动流程。
+current 指向当前版本，deployments.log 记录成功启动。用 `bash current/deploy/activate.sh 旧版本ID` 回滚到已安装版本。启动脚本检查健康状态和版本，切换失败时尝试恢复上一版。数据变更须单独规划备份和兼容性。PM2 使用独立目录，在应用根目录用 `PM2_HOME="$PWD/.pm2" current/node_modules/.bin/pm2 status` 查询。用户 crontab 的 @reboot 执行 `bash "$HOME/apps/xiaoman-study/current/deploy/activate.sh"`。更新 Node 时同步修改脚本和部署命令的路径。
