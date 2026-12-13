@@ -1,0 +1,27 @@
+{
+  "name": "xiaoman-study",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "API_ONLY=1 node --watch server/start.js",
+    "build": "vite build",
+    "start": "node server/start.js",
+    "test": "npm run build && node --test test/*.test.js",
+    "pm2": "pm2",
+    "deploy": "npm run build && pm2 startOrRestart ecosystem.config.cjs --update-env"
+  },
+  "dependencies": {
+    "fastify": "^5.8.4",
+    "@fastify/static": "^9.0.0",
+    "vue": "^3.5.0",
+    "pm2": "^6.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "vite": "^7.0.0"
+  }
+}

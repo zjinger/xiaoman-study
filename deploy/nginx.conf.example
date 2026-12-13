@@ -1,0 +1,10 @@
+# 放入现有 server 块。将占位符替换为树莓派 rpi-net 的 IPv4 网关。
+location = /study { return 301 /study/; }
+location ^~ /study/ {
+    allow 192.168.31.0/24;
+    deny all;
+    # 保留 /study/ 前缀，地址末尾不要加斜杠。
+    proxy_pass http://RPI_BRIDGE_IP:3100;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+}
